@@ -1,38 +1,66 @@
 //const registrationForm = document.querySelector("#registrationForm");
 //const formInput = document.querySelector(".form-group");
-let username = document.querySelector("#username");
-let emailInput = document.querySelector("#email");
-let formInput = document.querySelector("#registrationForm");
-let password = document.querySelector("#password");
-let confirmPassword = document.querySelector("#confirmPassword")
+const formInput = document.querySelector("#registrationForm");
+const usernameInput = document.querySelector("#username");
+const password = document.querySelector("#password");
+const emailInput = document.querySelector("#email");
+const confirmPassword = document.querySelector("#confirmPassword");
+const registerButton = document.getElementById('registerButton');
 
-// let emailspan = document.querySelector(emailError);
+const userNameErr = document.getElementById('usernameError');
+const emainErr = document.getElementById('emailError');
+const passwordErr = document.getElementById('passwordError');
+const confirmPasswordErr = document.getElementById('confirmPasswordError');
 
-formInput.addEventListener('submit',(e) =>{
-    e.preventDefault();
-    console.dir(formInput);
-   //formData.get("username");
+usernameInput.addEventListener("change",(e)=> {
+    console.log(e.target.value);
+    localStorage.setItem('username',usernameInput.value);
+    localStorage.setItem('email',emailInput.value);
 
-    const form = new FormData(formInput);
-    const data = {
-        //username: formInput.
-        username : form.get("username"),
-        email :form.get("email"),
-       
+});
+
+window.addEventListener("DOMContentLoaded", () =>{
+    const savedUsername = localStorage.getItem("username");
+    if (savedUsername){
+        usernameInput.value =savedUsername;
     }
+    
+});
 
-     if (password.value != confirmPassword.value){  
-            console.log("Password Should Same");
-            console.log(password);
-            console.log(confirmPassword);
-        }
-     if(password.value.length < 8){
-           console.log("Password must be at least 8 characters long.");
-        }
+formInput.addEventListener('submit', (e) =>{
+        e.preventDefault();
+        console.dir(formInput);
+        //formData.get("username");
+
+        const form = new FormData(formInput);
+        username : form.get("username"),
+        email : form.get("email"),
+ });
+// formInput.addEventListener('submit',(e) =>{
+//     e.preventDefault();
+//     console.dir(formInput);
+//    //formData.get("username");
+
+//     const form = new FormData(formInput);
+//     const data = {
+//         //username: formInput.
+//         username : form.get("username"),
+//         email :form.get("email"),
+       
+//     }
+
+//      if (password.value != confirmPassword.value){  
+//             console.log("Password Should Same");
+//             console.log(password);
+//             console.log(confirmPassword);
+//         }
+//      if(password.value.length < 8){
+//            console.log("Password must be at least 8 characters long.");
+//         }
     
 
 
 
-    console.log(data);
-});
+//     console.log(data);
+// });
  
