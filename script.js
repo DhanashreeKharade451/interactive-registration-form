@@ -17,13 +17,27 @@ const confirmPasswordErr = document.getElementById("confirmPasswordError");
 
 // });
 
-window.addEventListener("DOMContentLoaded", () =>{
-    const savedUsername = localStorage.getItem("usernameInput");
-    if (savedUsername){
-        usernameInput.value = savedUsername;
+
+
+window.onload = () =>{
+    const savedUsername =localStorage.getItem(usernameInput);
+    if(savedUsername){
+        usernameInput.value =savedUsername;
+    } 
+
+    const savedemail = localStorage.getItem(emailInput);
+    if(savedemail){
+        emailInput.value = savedemail;
     }
+}
+
+// window.addEventListener("DOMContentLoaded", () =>{
+//     const savedUsername = localStorage.getItem("usernameInput");
+//     if (savedUsername){
+//         usernameInput.value = savedUsername;
+//     }
     
-});
+// });
 
 usernameInput.addEventListener("input", function(event){
     if(usernameInput.validity.valueMissing){
@@ -94,7 +108,8 @@ formInput.addEventListener('submit', function(event){
             
         }
 
-        localStorage.setItem("formInput", JSON.stringify(SubmitEvent));
+        localStorage.setItem("formInput", JSON.stringify(usernameInput.value));
+        //localStorage.setItem("formInput", JSON.stringify(emailInput.value));
       
            
          formInput.reset();
