@@ -93,9 +93,13 @@ formInput.addEventListener('submit', function(event){
             alert ("Registration Sussessful");
             
         }
-       
+
+        localStorage.setItem("formInput", JSON.stringify(SubmitEvent));
+      
            
          formInput.reset();
+
+
 
         
         // console.dir(formInput);
