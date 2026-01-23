@@ -1,32 +1,31 @@
+const formInput= document.getElementById("registrationForm");
+const usernameInput = document.getElementById("username");
+const password = document.getElementById("password");
+const emailInput = document.getElementById("email");
+const confirmPassword = document.getElementById("confirmPassword");
+const registerButton = document.getElementById("registerButton");
 
-const formInput = document.querySelector("#registrationForm");
-const usernameInput = document.querySelector("#username");
-const password = document.querySelector("#password");
-const emailInput = document.querySelector("#email");
-const confirmPassword = document.querySelector("#confirmPassword");
-const registerButton = document.getElementById('registerButton');
+const userNameErr = document.getElementById("usernameError");
+const emailErr = document.getElementById("emailError");
+const passwordErr = document.getElementById("passwordError");
+const confirmPasswordErr = document.getElementById("confirmPasswordError");
 
-const userNameErr = document.getElementById('usernameError');
-const emailErr = document.getElementById('emailError');
-const passwordErr = document.getElementById('passwordError');
-const confirmPasswordErr = document.getElementById('confirmPasswordError');
+// usernameInput.addEventListener("change",(e)=> {
+//     console.log(e.target.value);
+//     localStorage.setItem('username',usernameInput.value);
+//     localStorage.setItem('email',emailInput.value);
 
-usernameInput.addEventListener("change",(e)=> {
-    console.log(e.target.value);
-    localStorage.setItem('username',usernameInput.value);
-    localStorage.setItem('email',emailInput.value);
-
-});
+// });
 
 window.addEventListener("DOMContentLoaded", () =>{
-    const savedUsername = localStorage.getItem("username");
+    const savedUsername = localStorage.getItem("usernameInput");
     if (savedUsername){
-        usernameInput.value =savedUsername;
+        usernameInput.value = savedUsername;
     }
     
 });
 
-usernameInput.addEventListener("input", ()=>{
+usernameInput.addEventListener("input", function(event){
     if(usernameInput.validity.valueMissing){
         userNameErr.textContent = "Username is required.";
     }else if(username.validity.tooshort){
@@ -36,7 +35,7 @@ usernameInput.addEventListener("input", ()=>{
     }
 });
 
-emailInput.addEventListener("input",()=>{
+emailInput.addEventListener("input",function(event){
     if(email.validity.valueMissing) {
         emailErr.textContent = "Email is required";
     }else if(email.validity.typeMismatch){
@@ -46,7 +45,7 @@ emailInput.addEventListener("input",()=>{
     }
 });
 
-password.addEventListener("input", () =>{
+password.addEventListener("input", function(event){
     if(password.validity.valueMissing){
         passwordErr.textContent = "Password must include uppercase, lowercase, and a number.";
     }else {
@@ -55,7 +54,7 @@ password.addEventListener("input", () =>{
     }
 });
 
-confirmPassword.addEventListener("input", ()=>{
+confirmPassword.addEventListener("input", function(event){
     if (confirmPassword.value !== password.value){
         confirmPasswordErr.textContent = "Passw0rd do not match";
 
@@ -66,18 +65,28 @@ confirmPassword.addEventListener("input", ()=>{
 
 
 
-// formInput.addEventListener('submit', (event) =>{
-//         event.preventDefault();
-//         // console.dir(formInput);
-//         // //formData.get("username");
+formInput.addEventListener('submit', function(event){
+        event.preventDefault();
 
-//         // const form = new FormData(formInput);
-//         // const data ={
-//         //     username : form.get("username"),
-//         //     email : form.get("email")
-//         // }
+        let isValid = true;
+
+        if (!usernameInput.checkValidity()){
+            userNameErr.textContent = "Invalid username";
+            isValid = false;
+
+        }
+
         
-//  });
+        // console.dir(formInput);
+        // //formData.get("username");
+
+        // const form = new FormData(formInput);
+        // const data ={
+        //     username : form.get("username"),
+        //     email : form.get("email")
+        // }
+        
+ });
 
     
 
