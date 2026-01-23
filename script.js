@@ -1,5 +1,4 @@
-//const registrationForm = document.querySelector("#registrationForm");
-//const formInput = document.querySelector(".form-group");
+
 const formInput = document.querySelector("#registrationForm");
 const usernameInput = document.querySelector("#username");
 const password = document.querySelector("#password");
@@ -8,7 +7,7 @@ const confirmPassword = document.querySelector("#confirmPassword");
 const registerButton = document.getElementById('registerButton');
 
 const userNameErr = document.getElementById('usernameError');
-const emainErr = document.getElementById('emailError');
+const emailErr = document.getElementById('emailError');
 const passwordErr = document.getElementById('passwordError');
 const confirmPasswordErr = document.getElementById('confirmPasswordError');
 
@@ -27,40 +26,59 @@ window.addEventListener("DOMContentLoaded", () =>{
     
 });
 
-formInput.addEventListener('submit', (e) =>{
-        e.preventDefault();
-        console.dir(formInput);
-        //formData.get("username");
+usernameInput.addEventListener("input", ()=>{
+    if(usernameInput.validity.valueMissing){
+        userNameErr.textContent = "Username is required.";
+    }else if(username.validity.tooshort){
+        userNameErr.textContent = "Username must be at least 3 characters.";
+    } else {
+        userNameErr.textContent = "";
+    }
+});
 
-        const form = new FormData(formInput);
-        username : form.get("username"),
-        email : form.get("email"),
- });
-// formInput.addEventListener('submit',(e) =>{
-//     e.preventDefault();
-//     console.dir(formInput);
-//    //formData.get("username");
+emailInput.addEventListener("input",()=>{
+    if(email.validity.valueMissing) {
+        emailErr.textContent = "Email is required";
+    }else if(email.validity.typeMismatch){
+        emailErr.textContent ="Enter valid Email address.";
+    }else{
+        emailErr.textContent = "";
+    }
+});
 
-//     const form = new FormData(formInput);
-//     const data = {
-//         //username: formInput.
-//         username : form.get("username"),
-//         email :form.get("email"),
-       
-//     }
+password.addEventListener("input", () =>{
+    if(password.validity.valueMissing){
+        passwordErr.textContent = "Password must include uppercase, lowercase, and a number.";
+    }else {
+        passwordErr.textContent ="";
 
-//      if (password.value != confirmPassword.value){  
-//             console.log("Password Should Same");
-//             console.log(password);
-//             console.log(confirmPassword);
-//         }
-//      if(password.value.length < 8){
-//            console.log("Password must be at least 8 characters long.");
-//         }
+    }
+});
+
+confirmPassword.addEventListener("input", ()=>{
+    if (confirmPassword.value !== password.value){
+        confirmPasswordErr.textContent = "Passw0rd do not match";
+
+    } else{
+        confirmPasswordErr.textContent = "";
+    }
+});
+
+
+
+// formInput.addEventListener('submit', (event) =>{
+//         event.preventDefault();
+//         // console.dir(formInput);
+//         // //formData.get("username");
+
+//         // const form = new FormData(formInput);
+//         // const data ={
+//         //     username : form.get("username"),
+//         //     email : form.get("email")
+//         // }
+        
+//  });
+
     
 
 
-
-//     console.log(data);
-// });
- 
