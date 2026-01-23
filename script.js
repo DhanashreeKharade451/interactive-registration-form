@@ -76,6 +76,27 @@ formInput.addEventListener('submit', function(event){
 
         }
 
+        if (!emailInput.checkValidity()){
+            emailErr.textContent = "Invalid email";
+            isValid = false;
+        }
+
+        if (!password.checkValidity()){
+            emailErr.textContent ="Invalid email";
+        }
+
+        if (confirmPassword.value !== password.value){
+            passwordErr.textContent = "Password do not match.";
+        }
+
+        if (isValid){
+            alert ("Registration Sussessful");
+            
+        }
+       
+           
+         formInput.reset();
+
         
         // console.dir(formInput);
         // //formData.get("username");
