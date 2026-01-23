@@ -15,7 +15,7 @@ Explain how you used localStorage to persist and retrieve the username. What are
 
 After a successful form submission, I saved the username using localStorage.setItem("formInput", JSON.stringify(usernameInput.value)); When the page loads, I retrieved it using localStorage.getItem("username") and pre-filled the username input field. This ensured the data persisted even after refreshing the page.
 
-However, localStorage is not secure . It also has storage size limits and no built-in expiration mechanism.
+ It also has storage size limits and no built-in expiration mechanism.
 ******************************************************************************************************************************************************
 Describe a challenge you faced in implementing the real-time validation and how you solved it.
 *
